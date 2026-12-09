@@ -1,0 +1,21 @@
+.about-section {
+  padding: 80px 10%;
+  background-color: #0f172a;
+  color: #94a3b8;
+  text-align: center;
+}
+
+.about-content {
+  max-width: 800px;
+  margin: 0 auto;
+  font-size: 1.1rem;
+  line-height: 1.8;
+}
+
+.about-content p {
+  margin-bottom: 20px;
+}
+
+.about-content strong {
+  color: #38bdf8;
+}

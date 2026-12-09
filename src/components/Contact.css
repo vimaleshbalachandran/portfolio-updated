@@ -1,0 +1,47 @@
+.contact-section {
+  padding: 80px 10%;
+  background-color: #0f172a;
+  text-align: center;
+}
+
+.contact-container {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.contact-card {
+  background: #1e293b; /* Dark card background */
+  padding: 30px;
+  border-radius: 12px;
+  width: 300px;
+  border: 1px solid rgba(56, 189, 248, 0.1);
+  transition: 0.3s ease;
+  text-decoration: none; /* Removes the blue underline */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.contact-card:hover {
+  transform: translateY(-10px);
+  border-color: #38bdf8; /* Blue glow on hover */
+}
+
+.contact-card .icon {
+  font-size: 2.5rem;
+  color: #38bdf8;
+  margin-bottom: 15px;
+}
+
+.contact-card h3 {
+  color: #f8fafc;
+  margin-bottom: 10px;
+}
+
+.contact-card p {
+  color: #94a3b8;
+  font-size: 0.9rem;
+  word-break: break-all; /* Keeps email inside the box */
+}

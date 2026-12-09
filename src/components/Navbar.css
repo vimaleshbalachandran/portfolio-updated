@@ -1,0 +1,54 @@
+/* src/components/Navbar.css */
+
+.navbar {
+  height: 80px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.1rem;
+  position: sticky; /* Keeps the nav at the top when scrolling */
+  top: 0;
+  z-index: 999;
+  background: rgba(15, 23, 42, 0.95); /* Matches your App background */
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.nav-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  max-width: 1200px;
+  padding: 0 50px;
+}
+
+.logo {
+  font-weight: 800;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+.logo span {
+  color: #38bdf8; /* Uses the same accent blue from your Hero section */
+}
+
+.nav-menu {
+  display: flex;
+  gap: 30px;
+  align-items: center;
+}
+
+.nav-menu a {
+  color: #f8fafc;
+  font-weight: 500;
+}
+
+.nav-menu a:hover {
+  color: #38bdf8; /* Changes color when you hover over links */
+}
+
+.contact-link {
+  border: 1px solid #38bdf8;
+  padding: 8px 20px;
+  border-radius: 4px;
+}

@@ -1,0 +1,109 @@
+.events-section {
+  padding: 80px 0;
+  background-color: #0f172a;
+  overflow: hidden;
+}
+
+.section-title {
+  color: white;
+  text-align: center;
+  margin-bottom: 40px;
+  font-size: 2.5rem;
+}
+
+.highlight {
+  color: #22d3ee;
+}
+
+.event-marquee {
+  display: flex;
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+}
+
+.event-marquee-content {
+  display: flex;
+  gap: 30px;
+  padding: 20px 0;
+  animation: scrollHorizontal 30s linear infinite; /* Slower because images take longer to process visually */
+}
+
+.event-marquee:hover .event-marquee-content {
+  animation-play-state: paused;
+}
+
+@keyframes scrollHorizontal {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* Card Styling */
+.event-card {
+  flex-shrink: 0;
+  width: 320px;
+  background: rgba(30, 41, 59, 0.5);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  overflow: hidden; /* Clips the image to the border radius */
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.event-card:hover {
+  border-color: #22d3ee;
+  transform: scale(1.02);
+}
+
+/* Image Handling */
+.card-image-wrapper {
+  position: relative;
+  width: 100%;
+  height: 180px;
+  overflow: hidden;
+}
+
+.event-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Ensures image covers the area without stretching */
+  transition: transform 0.5s ease;
+}
+
+.event-card:hover .event-image {
+  transform: scale(1.1); /* Slight zoom on hover */
+}
+
+.event-tag {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  font-size: 0.7rem;
+  font-weight: bold;
+  color: #fff;
+  background: rgba(34, 211, 238, 0.8); /* Cyan background */
+  padding: 5px 12px;
+  border-radius: 20px;
+  backdrop-filter: blur(5px);
+}
+
+.card-body {
+  padding: 20px;
+}
+
+.event-title {
+  color: white;
+  font-size: 1.3rem;
+  margin-bottom: 5px;
+}
+
+.event-date {
+  color: #94a3b8;
+  font-size: 0.85rem;
+  margin-bottom: 12px;
+}
+
+.event-description {
+  color: #cbd5e1;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}

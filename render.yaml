@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: vimal-portfolio
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 24.1.0
+      - key: DATABASE_URL
+        sync: false
+      - key: RESEND_API_KEY
+        sync: false
+      - key: OTP_EMAIL_FROM
+        value: Portfolio Security <onboarding@resend.dev>
+      - key: AUTH_SECRET
+        generateValue: true

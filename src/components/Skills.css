@@ -1,0 +1,76 @@
+.skills-container {
+  padding: 80px 0;
+  background-color: #0f172a;
+  overflow: hidden;
+  text-align: center;
+}
+
+.skills-title {
+  font-size: 2.5rem;
+  color: white;
+  margin-bottom: 50px;
+}
+
+.highlight {
+  color: #22d3ee; /* Cyan color */
+}
+
+/* The Marquee Wrapper */
+.marquee {
+  display: flex;
+  overflow: hidden;
+  user-select: none;
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 10%,
+    black 90%,
+    transparent
+  );
+}
+
+/* The actual moving strip */
+.marquee-content {
+  display: flex;
+  gap: 2rem;
+  animation: scroll 20s linear infinite;
+}
+
+/* The Animation */
+@keyframes scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* Pause on hover so people can read */
+.marquee:hover .marquee-content {
+  animation-play-state: paused;
+}
+
+/* Individual Skill Cards */
+.skill-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(30, 41, 59, 0.5);
+  border: 1px solid #334155;
+  padding: 15px 30px;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+}
+
+.skill-card:hover {
+  border-color: #22d3ee;
+  transform: translateY(-5px);
+}
+
+.skill-icon {
+  font-size: 1.8rem;
+  color: #f8fafc;
+}
+
+.skill-name {
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: #e2e8f0;
+}
