@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { FiBriefcase, FiCheck, FiCode, FiDatabase, FiExternalLink, FiGithub, FiImage, FiLayers, FiX } from 'react-icons/fi';
+import { FiCheck, FiCode, FiDatabase, FiExternalLink, FiFileText, FiGithub, FiImage, FiLayers, FiX } from 'react-icons/fi';
 
 export default function ProjectDrawer({ project, lens, onClose, onRequestSimilar }) {
   const [tab, setTab] = useState('overview');
@@ -24,7 +24,7 @@ export default function ProjectDrawer({ project, lens, onClose, onRequestSimilar
         className="cc-drawer"
         onClick={(e) => e.stopPropagation()}
         role="dialog"
-        aria-label={`${project.title} Inspector`}
+        aria-label={`${project.title} case study`}
       >
         <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 14 }}>
           <div>
@@ -33,8 +33,10 @@ export default function ProjectDrawer({ project, lens, onClose, onRequestSimilar
               {overview.timeline && <span className="cc-badge">{overview.timeline}</span>}
               {overview.context && <span className="cc-badge">{overview.context}</span>}
             </div>
-            <h2 style={{ fontSize: '1.45rem', fontWeight: 700 }}>{project.title}</h2>
-            <p style={{ color: 'var(--text-secondary)', fontSize: '0.92rem', marginTop: 4 }}>{project.summary}</p>
+            <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '1.7rem', fontWeight: 500, lineHeight: 1.2 }}>
+              {project.title}
+            </h2>
+            <p style={{ color: 'var(--text-secondary)', fontSize: '0.92rem', marginTop: 6 }}>{project.summary}</p>
           </div>
           <button type="button" className="cc-btn" onClick={onClose} aria-label="Close project drawer">
             <FiX size={16} />
@@ -50,8 +52,8 @@ export default function ProjectDrawer({ project, lens, onClose, onRequestSimilar
               className={`cc-tab ${tab === 'overview' ? 'active' : ''}`}
               onClick={() => setTab('overview')}
             >
-              <FiBriefcase size={13} style={{ marginRight: 6, verticalAlign: 'middle' }} />
-              Overview (Impact & Scope)
+              <FiFileText size={13} style={{ marginRight: 6, verticalAlign: 'middle' }} />
+              Overview
             </button>
             <button
               type="button"
@@ -61,7 +63,7 @@ export default function ProjectDrawer({ project, lens, onClose, onRequestSimilar
               onClick={() => setTab('architecture')}
             >
               <FiCode size={13} style={{ marginRight: 6, verticalAlign: 'middle' }} />
-              Under the Hood (Architecture & SQL)
+              Architecture & SQL
             </button>
           </div>
 
@@ -74,13 +76,13 @@ export default function ProjectDrawer({ project, lens, onClose, onRequestSimilar
                 className={`cc-btn ${!project.liveUrl ? 'cc-btn-primary' : ''}`}
               >
                 <FiGithub size={14} />
-                <span>{project.liveUrl ? 'Code' : 'View on GitHub'}</span>
+                <span>{project.liveUrl ? 'Code' : 'GitHub'}</span>
               </a>
             )}
             {project.liveUrl && (
               <a href={project.liveUrl} target="_blank" rel="noreferrer" className="cc-btn cc-btn-primary">
                 <FiExternalLink size={14} />
-                <span>Live</span>
+                <span>Live Site</span>
               </a>
             )}
           </div>
@@ -107,31 +109,31 @@ export default function ProjectDrawer({ project, lens, onClose, onRequestSimilar
               </div>
             )}
 
-            <div className="cc-panel" style={{ background: 'var(--bg-elevated)' }}>
-              <div className="cc-panel-title">01 // Problem Statement</div>
+            <div className="cc-panel">
+              <div className="cc-panel-title">Problem</div>
               <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)' }}>
                 {overview.problem || 'Problem statement not provided yet.'}
               </p>
             </div>
 
-            <div className="cc-panel" style={{ background: 'var(--bg-elevated)' }}>
-              <div className="cc-panel-title">02 // Engineering Solution</div>
+            <div className="cc-panel">
+              <div className="cc-panel-title">Approach</div>
               <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)' }}>
                 {overview.solution || 'Solution details not provided yet.'}
               </p>
             </div>
 
-            <div className="cc-panel" style={{ background: 'var(--bg-elevated)' }}>
-              <div className="cc-panel-title">03 // Outcome & Impact</div>
+            <div className="cc-panel">
+              <div className="cc-panel-title">Outcome</div>
               <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)' }}>
                 {overview.impact || 'Delivered end-to-end implementation with modular architecture and persistent storage.'}
               </p>
             </div>
 
             {Array.isArray(project.screenshots) && project.screenshots.length > 0 && (
-              <div className="cc-panel" style={{ background: 'var(--bg-elevated)' }}>
+              <div className="cc-panel">
                 <div className="cc-panel-title">
-                  <span>Application Preview</span>
+                  <span>Screenshots</span>
                   <FiImage size={13} />
                 </div>
                 <div className="cc-preview-grid">
@@ -142,7 +144,7 @@ export default function ProjectDrawer({ project, lens, onClose, onRequestSimilar
                       target="_blank"
                       rel="noreferrer"
                       className="cc-preview-card"
-                      title="Open full preview"
+                      title="Open full size"
                     >
                       <img src={src} alt={`${project.title} preview ${idx + 1}`} loading="lazy" />
                     </a>
@@ -152,8 +154,8 @@ export default function ProjectDrawer({ project, lens, onClose, onRequestSimilar
             )}
 
             {(overview.deliverables || []).length > 0 && (
-              <div className="cc-panel" style={{ background: 'var(--bg-elevated)' }}>
-                <div className="cc-panel-title">Key Deliverables</div>
+              <div className="cc-panel">
+                <div className="cc-panel-title">Deliverables</div>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
                   {overview.deliverables.map((item, idx) => (
                     <div key={idx} style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: '0.88rem' }}>
@@ -167,7 +169,7 @@ export default function ProjectDrawer({ project, lens, onClose, onRequestSimilar
 
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10, paddingTop: 6 }}>
               <button type="button" className="cc-btn" onClick={() => setTab('architecture')}>
-                Inspect Architecture & SQL →
+                View Architecture & SQL →
               </button>
               <button
                 type="button"
@@ -177,14 +179,14 @@ export default function ProjectDrawer({ project, lens, onClose, onRequestSimilar
                   onClose();
                 }}
               >
-                {lens === 'freelance' ? 'Request Similar Build' : 'Ask About This Build'}
+                {lens === 'freelance' ? 'Request Similar Build' : 'Ask About This Project'}
               </button>
             </div>
           </div>
         ) : (
           <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
             {(arch.components || []).length > 0 && (
-              <div className="cc-panel" style={{ background: 'var(--bg-elevated)' }}>
+              <div className="cc-panel">
                 <div className="cc-panel-title">
                   <span>System Layers</span>
                   <FiLayers size={13} />
@@ -198,13 +200,15 @@ export default function ProjectDrawer({ project, lens, onClose, onRequestSimilar
                         alignItems: 'center',
                         gap: 10,
                         padding: '8px 12px',
-                        borderRadius: 10,
-                        background: 'var(--bg-surface)',
+                        borderRadius: 9,
+                        background: 'var(--bg-elevated)',
                         border: '1px solid var(--border)',
                         fontSize: '0.86rem',
                       }}
                     >
-                      <span className="cc-badge featured">L{idx + 1}</span>
+                      <span className="mono" style={{ fontSize: '0.74rem', color: 'var(--accent)' }}>
+                        0{idx + 1}
+                      </span>
                       <span>{comp}</span>
                     </div>
                   ))}
@@ -213,7 +217,7 @@ export default function ProjectDrawer({ project, lens, onClose, onRequestSimilar
             )}
 
             {arch.sqlSchema && (
-              <div className="cc-panel" style={{ background: 'var(--bg-elevated)' }}>
+              <div className="cc-panel">
                 <div className="cc-panel-title">
                   <span>SQL Schema / Query Pattern</span>
                   <FiDatabase size={13} />
@@ -223,8 +227,8 @@ export default function ProjectDrawer({ project, lens, onClose, onRequestSimilar
             )}
 
             {(arch.apiEndpoints || []).length > 0 && (
-              <div className="cc-panel" style={{ background: 'var(--bg-elevated)' }}>
-                <div className="cc-panel-title">API Contract</div>
+              <div className="cc-panel">
+                <div className="cc-panel-title">API Endpoints</div>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
                   {arch.apiEndpoints.map((ep, idx) => (
                     <div key={idx} className="cc-endpoint-row">
@@ -240,14 +244,14 @@ export default function ProjectDrawer({ project, lens, onClose, onRequestSimilar
             )}
 
             {arch.tradeoffs && (
-              <div className="cc-panel" style={{ background: 'var(--bg-elevated)' }}>
-                <div className="cc-panel-title">Engineering Trade-offs</div>
+              <div className="cc-panel">
+                <div className="cc-panel-title">Trade-offs</div>
                 <p style={{ fontSize: '0.88rem', color: 'var(--text-secondary)' }}>{arch.tradeoffs}</p>
               </div>
             )}
 
             {arch.challenges && (
-              <div className="cc-panel" style={{ background: 'var(--bg-elevated)' }}>
+              <div className="cc-panel">
                 <div className="cc-panel-title">Challenges Solved</div>
                 <p style={{ fontSize: '0.88rem', color: 'var(--text-secondary)' }}>{arch.challenges}</p>
               </div>

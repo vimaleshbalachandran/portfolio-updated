@@ -1,5 +1,5 @@
 import React from 'react';
-import { FiBriefcase, FiCommand, FiMoon, FiSun, FiTerminal, FiUnlock, FiUserCheck } from 'react-icons/fi';
+import { FiCommand, FiMoon, FiSun, FiUnlock } from 'react-icons/fi';
 
 export default function TopBar({
   profile,
@@ -10,78 +10,77 @@ export default function TopBar({
   onOpenPalette,
   onOpenAdmin,
   isAdmin,
-  syncMode,
-  dbType,
 }) {
-  const dbLabel = dbType === 'postgres' ? 'LIVE POSTGRES' : 'LIVE SQLITE';
-
   return (
-    <header className="cc-topbar">
-      <div className="cc-topbar-inner">
-        <div className="cc-brand">
-          <div className="cc-brand-badge">
-            <FiTerminal size={15} />
-            <span>{profile.handle || 'vimal.dev'}</span>
-            <span className="cc-brand-slash">//</span>
-            <span>control-center</span>
+    <header className="ed-header">
+      <div className="ed-header-inner">
+        <div className="ed-brand-group">
+          <a href="#overview" className="ed-wordmark">
+            {profile.name ? profile.name.split(' ')[0] : 'Vimalesh'}{' '}
+            <span style={{ color: 'var(--text-muted)', fontFamily: 'var(--font-mono)', fontSize: '0.78rem', fontWeight: 400 }}>
+              / {profile.handle || 'vimal.dev'}
+            </span>
+          </a>
+
+          <nav className="ed-nav" aria-label="Primary navigation">
+            <a href="#projects" className="ed-nav-link">
+              Projects
+            </a>
+            <a href="#capabilities" className="ed-nav-link">
+              {lens === 'freelance' ? 'Services' : 'Capabilities'}
+            </a>
+            <a href="#events" className="ed-nav-link">
+              Milestones
+            </a>
+            <a href="#contact" className="ed-nav-link">
+              Contact
+            </a>
+          </nav>
+        </div>
+
+        <div className="ed-header-controls">
+          <div className="ed-lens-switch" role="group" aria-label="Audience view">
+            <button
+              type="button"
+              className={`ed-lens-btn ${lens === 'recruiter' ? 'active' : ''}`}
+              onClick={() => onLensChange('recruiter')}
+            >
+              For Recruiters
+            </button>
+            <button
+              type="button"
+              className={`ed-lens-btn ${lens === 'freelance' ? 'active' : ''}`}
+              onClick={() => onLensChange('freelance')}
+            >
+              For Clients
+            </button>
           </div>
-          <span
-            className={`cc-sync-pill ${syncMode === 'live-api' ? 'live' : ''}`}
-            title={
-              syncMode === 'live-api'
-                ? `Connected to live Node.js + ${dbType === 'postgres' ? 'PostgreSQL' : 'SQLite'} API with SSE push updates`
-                : 'Running in offline browser fallback store'
-            }
-          >
-            <span className="cc-dot" />
-            {syncMode === 'live-api' ? dbLabel : 'LOCAL STORE'}
-          </span>
-        </div>
 
-        <div className="cc-lens-switch" role="group" aria-label="Audience Lens Switcher">
           <button
             type="button"
-            className={`cc-lens-btn ${lens === 'recruiter' ? 'active' : ''}`}
-            onClick={() => onLensChange('recruiter')}
+            className="cc-btn cc-btn-ghost"
+            onClick={onOpenPalette}
+            title="Quick jump (Ctrl/Cmd + K)"
+            aria-label="Open command menu"
           >
-            <FiUserCheck size={15} />
-            Recruiter Lens
-          </button>
-          <button
-            type="button"
-            className={`cc-lens-btn ${lens === 'freelance' ? 'active' : ''}`}
-            onClick={() => onLensChange('freelance')}
-          >
-            <FiBriefcase size={15} />
-            Freelance Lens
-          </button>
-        </div>
-
-        <div className="cc-top-actions">
-          <button type="button" className="cc-btn" onClick={onOpenPalette} title="Command Palette (Ctrl/Cmd + K)">
             <FiCommand size={14} />
-            <span>Commands</span>
             <kbd className="cc-kbd">Ctrl+K</kbd>
           </button>
 
           <button
             type="button"
-            className="cc-btn"
+            className="cc-btn cc-btn-ghost"
             onClick={onToggleTheme}
             aria-label="Toggle color theme"
-            title={theme === 'dark' ? 'Switch to Light theme' : 'Switch to Dark IDE theme'}
+            title={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
           >
             {theme === 'dark' ? <FiSun size={15} /> : <FiMoon size={15} />}
           </button>
 
           {isAdmin && (
-            <button
-              type="button"
-              className="cc-btn cc-btn-admin-active"
-              onClick={onOpenAdmin}
-            >
+            <button type="button" className="cc-btn cc-btn-admin-active" onClick={onOpenAdmin}>
               <FiUnlock size={14} />
-              <span>Admin Studio</span>
+              <span>Admin</span>
             </button>
           )}
         </div>

@@ -1,52 +1,48 @@
 import React, { useMemo } from 'react';
-import { FiAward, FiExternalLink } from 'react-icons/fi';
+import { FiExternalLink } from 'react-icons/fi';
 import { sortEventsChronologically } from '../utils/eventSort';
 
 export default function EventsPanel({ events }) {
   const orderedEvents = useMemo(() => sortEventsChronologically(events), [events]);
 
   return (
-    <section id="events" className="cc-panel">
-      <div className="cc-section-head">
+    <section id="events" className="ed-section">
+      <div className="ed-section-head">
         <div>
-          <h2 className="cc-section-title">Events, Hackathons & Milestones</h2>
-          <p className="cc-section-sub">
-            Chronological timeline of hackathons, technical talks, and engineering milestones.
-          </p>
+          <h2 className="ed-section-title">Events & Milestones</h2>
+          <p className="ed-section-sub">Hackathons, technical presentations, and organizing roles.</p>
         </div>
-        <span className="cc-badge">
-          <FiAward size={12} /> {orderedEvents.length} Logged
+        <span className="mono" style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>
+          {orderedEvents.length} entries
         </span>
       </div>
 
       {orderedEvents.length === 0 ? (
         <div className="cc-alert">No published milestones yet.</div>
       ) : (
-        <div className="cc-events-grid">
+        <div className="ed-timeline">
           {orderedEvents.map((ev) => (
-            <article key={ev.id} className="cc-event-card">
-              <div className="cc-card-meta">
-                <span className="cc-badge featured">{ev.tag}</span>
-                <div style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
+            <article key={ev.id} className="ed-timeline-row">
+              <div className="ed-timeline-date">{ev.date || 'Date N/A'}</div>
+              <div>
+                <div className="ed-timeline-head">
+                  <h3 className="ed-timeline-title">{ev.title}</h3>
+                  <span className="cc-badge featured">{ev.tag}</span>
                   {ev.status === 'draft' && <span className="cc-badge draft">Draft</span>}
-                  <span className="mono" style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
-                    {ev.date}
-                  </span>
                 </div>
+                <p className="ed-timeline-desc">{ev.description}</p>
+                {ev.link && (
+                  <a
+                    href={ev.link}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="ed-text-link accent mono"
+                    style={{ fontSize: '0.76rem', marginTop: 8 }}
+                  >
+                    Reference <FiExternalLink size={12} />
+                  </a>
+                )}
               </div>
-              <h3 style={{ fontSize: '1rem', fontWeight: 700 }}>{ev.title}</h3>
-              <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', flex: 1 }}>{ev.description}</p>
-              {ev.link && (
-                <a
-                  href={ev.link}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="mono"
-                  style={{ fontSize: '0.78rem', color: 'var(--accent)', display: 'inline-flex', alignItems: 'center', gap: 5 }}
-                >
-                  Reference <FiExternalLink size={12} />
-                </a>
-              )}
             </article>
           ))}
         </div>

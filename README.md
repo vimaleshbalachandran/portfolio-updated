@@ -1,16 +1,26 @@
-# React + Vite
+# Vimalesh Balachandran — Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Full-stack developer portfolio with a React + Vite frontend and a zero-framework Node.js API (`server/index.js`) backed by SQLite (via `node:sqlite`) or PostgreSQL (`DATABASE_URL`), Server-Sent Events (SSE) for live updates, and an integrated Admin Studio with Email OTP password management.
 
-Currently, two official plugins are available:
+## Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Frontend:** React 19, Vite, custom CSS (`src/styles/portfolio.css`)
+- **Backend:** Node.js `http` server (`>=22.13.0`), SQLite (`node:sqlite`) or PostgreSQL (`pg`)
+- **Features:** Recruiter / Client audience toggle, searchable project archive with case-study & architecture drawer, chronological milestones, inquiry form, and Admin Studio (5-click the profile photo to open).
 
-## React Compiler
+## Development
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+npm install
+npm run dev:full
+```
 
-## Expanding the ESLint configuration
+- `npm run dev` — Vite dev server only (uses local browser fallback store when API is offline)
+- `npm run dev:full` — Runs both the Node API server and Vite dev server
+- `npm run build` — Builds production assets to `dist/`
+- `npm start` — Serves the API and built `dist/` bundle
+- `npm run lint` — Runs ESLint
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Environment Variables
+
+See `.env.example` for optional configuration (`PORT`, `DATABASE_URL`, `ADMIN_PASSWORD`, `TOKEN_SECRET`, `RESEND_API_KEY`, `BREVO_API_KEY`, `OTP_FROM_EMAIL`).

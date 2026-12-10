@@ -6,7 +6,7 @@ export default function ContactPanel({ profile, lens, prefilledScope, syncMode }
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [company, setCompany] = useState('');
-  const [scope, setScope] = useState(prefilledScope || 'Full-Stack Web App');
+  const [scope, setScope] = useState(prefilledScope || 'Full-Stack Web Apps & MVPs');
   const [budgetOrRole, setBudgetOrRole] = useState('');
   const [message, setMessage] = useState('');
   const [submitting, setSubmitting] = useState(false);
@@ -43,8 +43,8 @@ export default function ContactPanel({ profile, lens, prefilledScope, syncMode }
         type: 'success',
         text:
           syncMode === 'live-api'
-            ? 'Inquiry received! Thank you — Vimalesh will get back to you shortly.'
-            : 'Inquiry captured locally. For immediate reply, also ping via email or LinkedIn.',
+            ? 'Message sent. Vimalesh will reply shortly.'
+            : 'Saved locally. For a faster reply, reach out directly by email or LinkedIn.',
       });
       setName('');
       setEmail('');
@@ -59,19 +59,18 @@ export default function ContactPanel({ profile, lens, prefilledScope, syncMode }
   }
 
   return (
-    <section id="contact" className="cc-panel">
-      <div className="cc-section-head">
+    <section id="contact" className="ed-section">
+      <div className="ed-section-head">
         <div>
-          <h2 className="cc-section-title">
-            {lens === 'freelance' ? 'Start a Freelance Project Brief' : 'Recruiter & Collaboration Console'}
+          <h2 className="ed-section-title">
+            {lens === 'freelance' ? 'Start a Project' : 'Get in Touch'}
           </h2>
-          <p className="cc-section-sub">
+          <p className="ed-section-sub">
             {lens === 'freelance'
-              ? 'Share your scope and timeline — saved directly to the portfolio backend.'
-              : 'Interested in Full-Stack engineering roles or Data-focused teams? Reach out below.'}
+              ? 'Share your scope and target timeline — or email directly.'
+              : 'Hiring for Full-Stack or Backend roles? Send a note below or reach out directly.'}
           </p>
         </div>
-        <span className="cc-badge featured">{lens === 'freelance' ? 'Freelance Brief' : 'Hiring Inquiry'}</span>
       </div>
 
       <div className="cc-contact-grid">
@@ -81,7 +80,7 @@ export default function ContactPanel({ profile, lens, prefilledScope, syncMode }
           <div className="cc-form-row">
             <div>
               <label className="cc-field-label" htmlFor="inq-name">
-                YOUR NAME *
+                NAME *
               </label>
               <input
                 id="inq-name"
@@ -89,7 +88,7 @@ export default function ContactPanel({ profile, lens, prefilledScope, syncMode }
                 className="cc-input"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                placeholder={lens === 'freelance' ? 'Founder / Client Name' : 'Recruiter / Hiring Manager'}
+                placeholder={lens === 'freelance' ? 'Your name' : 'Recruiter or hiring manager'}
               />
             </div>
             <div>
@@ -111,7 +110,7 @@ export default function ContactPanel({ profile, lens, prefilledScope, syncMode }
           <div className="cc-form-row">
             <div>
               <label className="cc-field-label" htmlFor="inq-scope">
-                {lens === 'freelance' ? 'PROJECT SCOPE' : 'OPPORTUNITY TYPE'}
+                {lens === 'freelance' ? 'PROJECT SCOPE' : 'ROLE FOCUS'}
               </label>
               <select id="inq-scope" className="cc-select" value={scope} onChange={(e) => setScope(e.target.value)}>
                 {lens === 'freelance' ? (
@@ -142,7 +141,7 @@ export default function ContactPanel({ profile, lens, prefilledScope, syncMode }
                 onChange={(e) =>
                   lens === 'freelance' ? setBudgetOrRole(e.target.value) : setCompany(e.target.value)
                 }
-                placeholder={lens === 'freelance' ? 'e.g. 2 weeks · Flexible' : 'Company or team name'}
+                placeholder={lens === 'freelance' ? 'e.g. 2–3 weeks' : 'Company or team name'}
               />
             </div>
           </div>
@@ -160,8 +159,8 @@ export default function ContactPanel({ profile, lens, prefilledScope, syncMode }
               onChange={(e) => setMessage(e.target.value)}
               placeholder={
                 lens === 'freelance'
-                  ? 'Briefly describe what you need built, key features, and target launch date...'
-                  : 'Share role details, tech stack, or interview next steps...'
+                  ? 'Describe what you want to build and any target dates...'
+                  : 'Share role details, team stack, or next steps...'
               }
             />
           </div>
@@ -169,48 +168,48 @@ export default function ContactPanel({ profile, lens, prefilledScope, syncMode }
           <div>
             <button type="submit" className="cc-btn cc-btn-primary" disabled={submitting}>
               <FiSend size={14} />
-              <span>{submitting ? 'Sending...' : lens === 'freelance' ? 'Submit Project Brief' : 'Send Hiring Inquiry'}</span>
+              <span>{submitting ? 'Sending...' : lens === 'freelance' ? 'Send Project Brief' : 'Send Message'}</span>
             </button>
           </div>
         </form>
 
         <div className="cc-direct-links">
           <a href={`mailto:${profile.email}`} className="cc-direct-card">
-            <FiMail size={20} style={{ color: 'var(--accent)' }} />
+            <FiMail size={18} style={{ color: 'var(--accent)' }} />
             <div>
-              <div style={{ fontWeight: 700, fontSize: '0.92rem' }}>Direct Email</div>
-              <div className="mono" style={{ fontSize: '0.8rem', color: 'var(--text-secondary)' }}>
+              <div style={{ fontWeight: 600, fontSize: '0.9rem' }}>Email</div>
+              <div className="mono" style={{ fontSize: '0.78rem', color: 'var(--text-secondary)' }}>
                 {profile.email}
               </div>
             </div>
           </a>
 
           <a href={profile.linkedin} target="_blank" rel="noreferrer" className="cc-direct-card">
-            <FiLinkedin size={20} style={{ color: 'var(--accent)' }} />
+            <FiLinkedin size={18} style={{ color: 'var(--accent)' }} />
             <div>
-              <div style={{ fontWeight: 700, fontSize: '0.92rem' }}>LinkedIn</div>
+              <div style={{ fontWeight: 600, fontSize: '0.9rem' }}>LinkedIn</div>
               <div style={{ fontSize: '0.82rem', color: 'var(--text-secondary)' }}>
-                Experience, endorsements & direct messages
+                Experience & direct messages
               </div>
             </div>
           </a>
 
           <a href={profile.github} target="_blank" rel="noreferrer" className="cc-direct-card">
-            <FiGithub size={20} style={{ color: 'var(--accent)' }} />
+            <FiGithub size={18} style={{ color: 'var(--accent)' }} />
             <div>
-              <div style={{ fontWeight: 700, fontSize: '0.92rem' }}>GitHub</div>
+              <div style={{ fontWeight: 600, fontSize: '0.9rem' }}>GitHub</div>
               <div style={{ fontSize: '0.82rem', color: 'var(--text-secondary)' }}>
-                Source repositories, commits & experiments
+                Repositories & source code
               </div>
             </div>
           </a>
 
-          <div className="cc-panel" style={{ padding: 14, background: 'var(--bg-elevated)' }}>
-            <div className="mono" style={{ fontSize: '0.74rem', color: 'var(--text-muted)' }}>
+          <div className="ed-card-plain">
+            <div className="mono" style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>
               AVAILABILITY
             </div>
             <div style={{ fontWeight: 600, fontSize: '0.9rem', marginTop: 4 }}>{profile.availabilityStatus}</div>
-            <div style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', marginTop: 4 }}>{profile.location}</div>
+            <div style={{ fontSize: '0.82rem', color: 'var(--text-secondary)', marginTop: 2 }}>{profile.location}</div>
           </div>
         </div>
       </div>

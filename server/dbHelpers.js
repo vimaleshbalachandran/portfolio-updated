@@ -220,3 +220,57 @@ export function mapInquiryRow(row) {
     createdAt: row.created_at,
   };
 }
+
+export function normalizeProjectPayload(payload, current = null) {
+  const featured = Boolean(payload.featured ?? current?.featured ?? false);
+  const rawOrder = payload.sortOrder ?? current?.sortOrder ?? 50;
+  const sortOrder = Number.isFinite(Number(rawOrder)) ? Number(rawOrder) : (current?.sortOrder ?? 50);
+  const status = (payload.status ?? current?.status) === 'draft' ? 'draft' : 'published';
+
+  return {
+    title: String(payload.title ?? current?.title ?? 'Untitled Project').trim(),
+    tagline: String(payload.tagline ?? current?.tagline ?? '').trim(),
+    summary: String(payload.summary ?? current?.summary ?? '').trim(),
+    category: String(payload.category ?? current?.category ?? 'Full-Stack').trim(),
+    status,
+    featured,
+    sortOrder,
+    techStackJson: JSON.stringify(Array.isArray(payload.techStack) ? payload.techStack : (current?.techStack ?? [])),
+    metricsJson: JSON.stringify(Array.isArray(payload.metrics) ? payload.metrics : (current?.metrics ?? [])),
+    overviewJson: JSON.stringify(payload.overview ?? current?.overview ?? {}),
+    architectureJson: JSON.stringify(payload.architecture ?? current?.architecture ?? {}),
+    liveUrl: String(payload.liveUrl ?? current?.liveUrl ?? '').trim(),
+    repoUrl: String(payload.repoUrl ?? current?.repoUrl ?? '').trim(),
+    screenshotsJson: JSON.stringify(
+      Array.isArray(payload.screenshots) ? payload.screenshots : (current?.screenshots ?? [])
+    ),
+  };
+}
+
+export function normalizeEventPayload(payload, current = null) {
+  const rawOrder = payload.sortOrder ?? current?.sortOrder ?? 50;
+  const sortOrder = Number.isFinite(Number(rawOrder)) ? Number(rawOrder) : (current?.sortOrder ?? 50);
+  const status = (payload.status ?? current?.status) === 'draft' ? 'draft' : 'published';
+
+  return {
+    title: String(payload.title ?? current?.title ?? 'New Milestone').trim(),
+    date: String(payload.date ?? current?.date ?? '').trim(),
+    tag: String(payload.tag ?? current?.tag ?? 'Milestone').trim(),
+    description: String(payload.description ?? current?.description ?? '').trim(),
+    link: String(payload.link ?? current?.link ?? '').trim(),
+    status,
+    sortOrder,
+  };
+}
+
+export function normalizeInquiryPayload(payload) {
+  return {
+    audience: payload.audience === 'recruiter' ? 'recruiter' : 'freelance',
+    name: String(payload.name || '').trim(),
+    email: String(payload.email || '').trim(),
+    company: String(payload.company || '').trim(),
+    scope: String(payload.scope || '').trim(),
+    budgetOrRole: String(payload.budgetOrRole || '').trim(),
+    message: String(payload.message || '').trim(),
+  };
+}

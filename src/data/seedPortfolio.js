@@ -5,7 +5,7 @@ export const INITIAL_PROFILE = {
   taglineRecruiter:
     'Full-stack developer building reliable web applications and APIs with Java, Spring Boot, React, TypeScript, Node.js, and SQL.',
   taglineFreelance:
-    'I build production web apps, REST APIs, and SQL-backed dashboards — delivered fast with clean architecture.',
+    'I build production web apps, REST APIs, and SQL-backed dashboards with clean architecture.',
   availabilityStatus: 'Open to Full-Stack Roles & Freelance',
   availabilityMode: 'available',
   location: 'India · Remote Ready',
@@ -14,9 +14,9 @@ export const INITIAL_PROFILE = {
   linkedin: 'https://www.linkedin.com/in/vimaleshbalachandran',
   resumeUrl: '#contact',
   bioRecruiter:
-    'I build end-to-end applications across React/TypeScript frontends, Node.js & Spring Boot backends, and relational SQL databases — and I am actively expanding into Data Science.',
+    'I build end-to-end applications across React/TypeScript frontends, Node.js & Spring Boot backends, and relational SQL databases, and I am actively expanding into Data Science.',
   bioFreelance:
-    'From MVPs and custom admin dashboards to Java/Spring Boot or Node.js APIs and SQL performance tuning, I help startups and teams ship dependable software with zero-bloat UIs and clear documentation.',
+    'From MVPs and internal admin tools to Java/Spring Boot or Node.js APIs and SQL query tuning, I help teams ship dependable software with maintainable code and clear documentation.',
   skills: [
     { name: 'Java', category: 'Backend', level: 88, focus: 'Core' },
     { name: 'Spring Boot', category: 'Backend', level: 84, focus: 'Core' },
@@ -47,7 +47,7 @@ export const INITIAL_PROFILE = {
       title: 'Analytics & Admin Dashboards',
       turnaround: '1–2 weeks',
       stack: ['React', 'SQL', 'REST APIs'],
-      description: 'Live operational consoles with role filters, metrics telemetry, and zero-downtime data sync.',
+      description: 'Operational interfaces with role-based access, reporting views, and live data updates.',
     },
   ],
   dsWorkspace: {

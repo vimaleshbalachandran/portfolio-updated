@@ -46,7 +46,7 @@ export default function AdminSecurityPanel({
       });
       setNewPassword('');
       setConfirmPassword('');
-      setInfo('Private password saved in SQLite! Future password changes now require Email OTP.');
+      setInfo('Private password saved! Future password changes now require Email OTP.');
       if (onSuccess) await onSuccess(res, true);
     } catch (err) {
       setError(err.message || 'Could not save private password.');
@@ -154,7 +154,7 @@ export default function AdminSecurityPanel({
           </div>
           <p style={{ fontSize: '0.84rem', color: 'var(--text-secondary)', marginBottom: 12 }}>
             Your current dev password stays active until you save a private password here. Once saved, it persists
-            permanently in SQLite and every future password change requires <strong>Email OTP</strong>.
+            in the database and every future password change requires <strong>Email OTP</strong>.
           </p>
 
           <div className="cc-form">

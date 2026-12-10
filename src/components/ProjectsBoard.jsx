@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { FiArrowRight, FiCode, FiExternalLink, FiGithub, FiImage, FiSearch, FiStar } from 'react-icons/fi';
+import { FiArrowRight, FiExternalLink, FiGithub, FiSearch } from 'react-icons/fi';
 
 const CATEGORIES = ['All', 'Full-Stack', 'Backend / API', 'Data & Analytics'];
 
@@ -72,20 +72,19 @@ export default function ProjectsBoard({
   }, [activeStack, category, projects, search]);
 
   return (
-    <section id="projects" className="cc-panel">
-      <div className="cc-section-head">
+    <section id="projects" className="ed-section">
+      <div className="ed-section-head">
         <div>
-          <h2 className="cc-section-title">
-            {lens === 'freelance' ? 'Delivered Builds & Client Case Studies' : 'Engineering Projects & Architecture'}
+          <h2 className="ed-section-title">
+            {lens === 'freelance' ? 'Client Builds & Case Studies' : 'Selected Projects'}
           </h2>
-          <p className="cc-section-sub">
-            Select any project to open its Dual-Audience Inspector (<strong>Overview</strong> +{' '}
-            <strong>Under the Hood</strong>).
+          <p className="ed-section-sub">
+            Open any project for the full write-up, system layers, API contracts, and SQL schema.
           </p>
         </div>
         {isAdmin && (
           <button type="button" className="cc-btn cc-btn-primary" onClick={onOpenAdminNewProject}>
-            + Publish New Project
+            + New Project
           </button>
         )}
       </div>
@@ -99,7 +98,8 @@ export default function ProjectsBoard({
               className="cc-input cc-search-input"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search projects, SQL, Spring Boot, React..."
+              placeholder="Filter by title or stack..."
+              aria-label="Search projects"
             />
           </div>
 
@@ -135,11 +135,11 @@ export default function ProjectsBoard({
 
       {filtered.length === 0 ? (
         <div className="cc-alert">
-          No projects match the active filters.{' '}
+          No projects match the current filters.
           <button
             type="button"
             className="cc-btn"
-            style={{ marginLeft: 10, padding: '4px 10px' }}
+            style={{ marginLeft: 12, padding: '4px 10px' }}
             onClick={() => {
               setSearch('');
               setCategory('All');
@@ -150,90 +150,97 @@ export default function ProjectsBoard({
           </button>
         </div>
       ) : (
-        <div className="cc-projects-grid">
-          {filtered.map((project) => (
-            <article key={project.id} className="cc-project-card">
-              <div>
-                <div className="cc-card-meta">
-                  <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
-                    <span className="cc-badge">{project.category}</span>
-                    {project.featured && (
-                      <span className="cc-badge featured">
-                        <FiStar size={11} /> Featured
-                      </span>
-                    )}
-                    {project.status === 'draft' && <span className="cc-badge draft">Draft</span>}
-                  </div>
-                  <div style={{ display: 'flex', gap: 8 }}>
-                    {project.repoUrl && (
-                      <a
-                        href={project.repoUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="cc-chip"
-                        title="GitHub Repository"
-                      >
-                        <FiGithub size={13} />
-                      </a>
-                    )}
-                    {project.liveUrl && (
-                      <a
-                        href={project.liveUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="cc-chip"
-                        title="Live Deployment"
-                      >
-                        <FiExternalLink size={13} />
-                      </a>
-                    )}
-                  </div>
-                </div>
+        <div className="ed-projects-grid">
+          {filtered.map((project) => {
+            const previewSrc = Array.isArray(project.screenshots) ? project.screenshots[0] : '';
+            const visibleStack = (project.techStack || []).slice(0, 5);
+            const remainingStackCount = Math.max(0, (project.techStack || []).length - visibleStack.length);
 
-                <h3 className="cc-project-title">{project.title}</h3>
-                <p className="cc-project-tagline">{project.tagline || project.summary}</p>
-              </div>
-
-              {(project.metrics || []).length > 0 && (
-                <div className="cc-metric-strip">
-                  {project.metrics.slice(0, 3).map((metric, idx) => (
-                    <div key={`${project.id}-m-${idx}`} className="cc-metric-box">
-                      <div className="cc-metric-label">{metric.label}</div>
-                      <div className="cc-metric-val">{metric.value}</div>
-                    </div>
-                  ))}
-                </div>
-              )}
-
-              <div>
-                <div className="cc-chip-row" style={{ marginBottom: 12 }}>
-                  {(project.techStack || []).map((tech) => (
-                    <span key={tech} className="cc-badge">
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-
-                <div className="cc-card-footer">
-                  <span className="mono" style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
-                    <FiCode size={12} style={{ verticalAlign: 'middle', marginRight: 5 }} />
-                    Overview + Architecture
-                    {Array.isArray(project.screenshots) && project.screenshots.length > 0 && (
-                      <>
-                        {' · '}
-                        <FiImage size={12} style={{ verticalAlign: 'middle', marginRight: 3 }} />
-                        Preview
-                      </>
-                    )}
-                  </span>
-                  <button type="button" className="cc-btn cc-btn-primary" onClick={() => onInspectProject(project)}>
-                    <span>Inspect</span>
-                    <FiArrowRight size={14} />
+            return (
+              <article key={project.id} className="ed-project-card">
+                {previewSrc && (
+                  <button
+                    type="button"
+                    className="ed-project-thumb"
+                    onClick={() => onInspectProject(project)}
+                    aria-label={`Open ${project.title} case study`}
+                  >
+                    <img src={previewSrc} alt={`${project.title} interface preview`} loading="lazy" />
                   </button>
+                )}
+
+                <div className="ed-project-body">
+                  <div>
+                    <div className="ed-project-meta">
+                      <span>
+                        {project.category}
+                        {project.overview?.context ? ` · ${project.overview.context}` : ''}
+                      </span>
+                      {project.status === 'draft' && <span className="cc-badge draft">Draft</span>}
+                    </div>
+
+                    <h3 className="ed-project-title">
+                      <button
+                        type="button"
+                        onClick={() => onInspectProject(project)}
+                        style={{
+                          background: 'none',
+                          border: 'none',
+                          padding: 0,
+                          textAlign: 'left',
+                          cursor: 'pointer',
+                          font: 'inherit',
+                        }}
+                      >
+                        {project.title}
+                      </button>
+                    </h3>
+                    <p className="ed-project-summary">{project.tagline || project.summary}</p>
+                  </div>
+
+                  <div>
+                    <div className="cc-chip-row" style={{ marginBottom: 14 }}>
+                      {visibleStack.map((tech) => (
+                        <span key={tech} className="cc-badge">
+                          {tech}
+                        </span>
+                      ))}
+                      {remainingStackCount > 0 && (
+                        <span className="cc-badge">+{remainingStackCount}</span>
+                      )}
+                    </div>
+
+                    <div className="ed-project-footer">
+                      <div style={{ display: 'flex', gap: 14, alignItems: 'center' }}>
+                        {project.repoUrl && (
+                          <a href={project.repoUrl} target="_blank" rel="noreferrer" className="ed-text-link">
+                            <FiGithub size={14} />
+                            <span>Source</span>
+                          </a>
+                        )}
+                        {project.liveUrl && (
+                          <a href={project.liveUrl} target="_blank" rel="noreferrer" className="ed-text-link">
+                            <FiExternalLink size={14} />
+                            <span>Live</span>
+                          </a>
+                        )}
+                      </div>
+
+                      <button
+                        type="button"
+                        className="ed-text-link accent"
+                        onClick={() => onInspectProject(project)}
+                        style={{ background: 'none', border: 'none', cursor: 'pointer', padding: 0 }}
+                      >
+                        <span>Case Study</span>
+                        <FiArrowRight size={14} />
+                      </button>
+                    </div>
+                  </div>
                 </div>
-              </div>
-            </article>
-          ))}
+              </article>
+            );
+          })}
         </div>
       )}
     </section>

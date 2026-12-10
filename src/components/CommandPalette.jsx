@@ -22,25 +22,25 @@ export default function CommandPalette({
     const base = [
       {
         id: 'lens-toggle',
-        group: 'Mode',
-        label: `Switch to ${lens === 'recruiter' ? 'Freelance' : 'Recruiter'} Lens`,
-        hint: 'Audience View',
+        group: 'View',
+        label: `Switch to ${lens === 'recruiter' ? 'For Clients' : 'For Recruiters'} view`,
+        hint: 'Audience',
         action: () => onLensChange(lens === 'recruiter' ? 'freelance' : 'recruiter'),
       },
       {
         id: 'theme-toggle',
-        group: 'Appearance',
-        label: `Switch to ${theme === 'dark' ? 'Light' : 'Dark IDE'} Theme`,
-        hint: 'Theme',
+        group: 'Theme',
+        label: `Switch to ${theme === 'dark' ? 'Light' : 'Dark'} theme`,
+        hint: 'Appearance',
         action: onToggleTheme,
       },
       ...(isAdmin
         ? [
             {
               id: 'open-admin',
-              group: 'CMS',
-              label: 'Open Live Admin Studio (Zero-Downtime Updates)',
-              hint: 'Admin',
+              group: 'Admin',
+              label: 'Open Admin Studio',
+              hint: 'CMS',
               action: onOpenAdmin,
             },
           ]
@@ -48,14 +48,14 @@ export default function CommandPalette({
       {
         id: 'copy-email',
         group: 'Contact',
-        label: 'Copy Email Address',
+        label: 'Copy email address',
         hint: 'Clipboard',
         action: onCopyEmail,
       },
       ...['Spring Boot', 'Java', 'React', 'TypeScript', 'Node.js', 'SQL', 'All'].map((tech) => ({
         id: `filter-${tech}`,
         group: 'Filter',
-        label: tech === 'All' ? 'Show All Projects' : `Filter Projects by ${tech}`,
+        label: tech === 'All' ? 'Show all projects' : `Filter projects by ${tech}`,
         hint: 'Stack',
         action: () => {
           onSelectStack(tech);
@@ -65,7 +65,7 @@ export default function CommandPalette({
       ...projects.map((project) => ({
         id: `proj-${project.id}`,
         group: 'Project',
-        label: `Inspect "${project.title}" (Overview & Architecture)`,
+        label: `Open "${project.title}"`,
         hint: project.category,
         action: () => onOpenProject(project),
       })),
@@ -109,7 +109,7 @@ export default function CommandPalette({
 
   return (
     <div className="cc-modal-backdrop" onClick={onClose}>
-      <div className="cc-cmd-modal" onClick={(e) => e.stopPropagation()} role="dialog" aria-label="Command Palette">
+      <div className="cc-cmd-modal" onClick={(e) => e.stopPropagation()} role="dialog" aria-label="Quick navigation menu">
         <div
           style={{
             display: 'flex',
@@ -128,7 +128,7 @@ export default function CommandPalette({
               setQuery(e.target.value);
               setSelectedIndex(0);
             }}
-            placeholder="Type a command, stack (Spring Boot, SQL), or project name..."
+            placeholder="Jump to a project, stack filter, or action..."
             style={{
               flex: 1,
               background: 'transparent',
@@ -181,7 +181,7 @@ export default function CommandPalette({
             color: 'var(--text-muted)',
           }}
         >
-          <span>Use ↑ ↓ to navigate</span>
+          <span>↑ ↓ to navigate</span>
           <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
             <FiCornerDownLeft size={12} /> Enter to run · Esc to close
           </span>

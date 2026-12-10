@@ -4,14 +4,13 @@ import CapabilitiesPanel from './components/CapabilitiesPanel';
 import CommandPalette from './components/CommandPalette';
 import ContactPanel from './components/ContactPanel';
 import EventsPanel from './components/EventsPanel';
-import HeroTelemetry from './components/HeroTelemetry';
+import HeroSection from './components/HeroSection';
 import ProjectDrawer from './components/ProjectDrawer';
 import ProjectsBoard from './components/ProjectsBoard';
-import Sidebar from './components/Sidebar';
 import TopBar from './components/TopBar';
 import { INITIAL_EVENTS, INITIAL_PROFILE, INITIAL_PROJECTS } from './data/seedPortfolio';
 import { fetchBootstrap, getStoredToken, subscribeLiveStream } from './services/portfolioApi';
-import './styles/dashboard.css';
+import './styles/portfolio.css';
 
 export default function App() {
   const [profile, setProfile] = useState(INITIAL_PROFILE);
@@ -48,8 +47,7 @@ export default function App() {
     return () => clearTimeout(timer);
   }, [toast]);
 
-  const loadPortfolio = useCallback(async () => {
-    const data = await fetchBootstrap();
+  const applyBootstrap = useCallback((data) => {
     setProfile(data.profile || INITIAL_PROFILE);
     setProjects(data.projects || INITIAL_PROJECTS);
     setEvents(data.events || INITIAL_EVENTS);
@@ -61,24 +59,21 @@ export default function App() {
     }
   }, []);
 
+  const loadPortfolio = useCallback(async () => {
+    const data = await fetchBootstrap();
+    applyBootstrap(data);
+    return data;
+  }, [applyBootstrap]);
+
   useEffect(() => {
     let active = true;
     fetchBootstrap().then((data) => {
-      if (!active) return;
-      setProfile(data.profile || INITIAL_PROFILE);
-      setProjects(data.projects || INITIAL_PROJECTS);
-      setEvents(data.events || INITIAL_EVENTS);
-      setSyncMode(data.syncMode || 'local-fallback');
-      if (data.dbType) setDbType(data.dbType);
-      if (data.security) setSecurity(data.security);
-      if (typeof data.admin === 'boolean') {
-        setIsAdmin(data.admin);
-      }
+      if (active) applyBootstrap(data);
     });
     return () => {
       active = false;
     };
-  }, []);
+  }, [applyBootstrap]);
 
   useEffect(() => {
     if (syncMode !== 'live-api') return undefined;
@@ -122,8 +117,13 @@ export default function App() {
     document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
   }, []);
 
+  const openAdmin = useCallback((tabName = 'projects') => {
+    setAdminTab(tabName);
+    setAdminOpen(true);
+  }, []);
+
   return (
-    <div className="cc-shell">
+    <div className="ed-shell">
       <TopBar
         profile={profile}
         lens={lens}
@@ -131,86 +131,56 @@ export default function App() {
         theme={theme}
         onToggleTheme={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
         onOpenPalette={() => setPaletteOpen(true)}
-        onOpenAdmin={() => {
-          setAdminTab('projects');
-          setAdminOpen(true);
-        }}
+        onOpenAdmin={() => openAdmin('projects')}
         isAdmin={isAdmin}
-        syncMode={syncMode}
-        dbType={dbType}
       />
 
-      <div className="cc-layout">
-        <Sidebar
+      <main className="ed-main">
+        <HeroSection
           profile={profile}
-          projectCount={projects.length}
-          eventCount={events.length}
           lens={lens}
-          activeStack={activeStack}
-          onSelectStack={setActiveStack}
+          projects={projects}
+          onCopyEmail={handleCopyEmail}
+          onSecretAdminTrigger={() => openAdmin('projects')}
         />
 
-        <main className="cc-main">
-          <HeroTelemetry
-            profile={profile}
-            lens={lens}
-            projects={projects}
-            dbType={dbType}
-            onCopyEmail={handleCopyEmail}
-            onSecretAdminTrigger={() => {
-              setAdminTab('projects');
-              setAdminOpen(true);
-            }}
-          />
+        <ProjectsBoard
+          projects={projects}
+          activeStack={activeStack}
+          onSelectStack={setActiveStack}
+          onInspectProject={setSelectedProject}
+          lens={lens}
+          isAdmin={isAdmin}
+          onOpenAdminNewProject={() => openAdmin('projects')}
+        />
 
-          <ProjectsBoard
-            projects={projects}
-            activeStack={activeStack}
-            onSelectStack={setActiveStack}
-            onInspectProject={setSelectedProject}
-            lens={lens}
-            isAdmin={isAdmin}
-            onOpenAdminNewProject={() => {
-              setAdminTab('projects');
-              setAdminOpen(true);
-            }}
-          />
+        <CapabilitiesPanel
+          profile={profile}
+          lens={lens}
+          isAdmin={isAdmin}
+          onSelectStack={setActiveStack}
+          onRequestService={handleRequestScope}
+          onOpenAdminDs={() => openAdmin('datascience')}
+        />
 
-          <CapabilitiesPanel
-            profile={profile}
-            lens={lens}
-            isAdmin={isAdmin}
-            onSelectStack={setActiveStack}
-            onRequestService={handleRequestScope}
-            onOpenAdminDs={() => {
-              setAdminTab('datascience');
-              setAdminOpen(true);
-            }}
-          />
+        <EventsPanel events={events} />
 
-          <EventsPanel events={events} />
+        <ContactPanel
+          profile={profile}
+          lens={lens}
+          prefilledScope={prefilledScope}
+          syncMode={syncMode}
+        />
 
-          <ContactPanel
-            profile={profile}
-            lens={lens}
-            prefilledScope={prefilledScope}
-            syncMode={syncMode}
-          />
-
-          <footer
-            style={{
-              textAlign: 'center',
-              fontSize: '0.8rem',
-              color: 'var(--text-muted)',
-              paddingTop: 8,
-            }}
-          >
-            © {new Date().getFullYear()} {profile.name} · Built with React, Node.js &{' '}
-            {dbType === 'postgres' ? 'PostgreSQL' : 'SQLite'} · Press <kbd className="cc-kbd">Ctrl+K</kbd> for Command
-            Palette
-          </footer>
-        </main>
-      </div>
+        <footer className="ed-footer">
+          <span>
+            © {new Date().getFullYear()} {profile.name}
+          </span>
+          <span>
+            Press <kbd className="cc-kbd">Ctrl+K</kbd> to jump
+          </span>
+        </footer>
+      </main>
 
       {selectedProject && (
         <ProjectDrawer
@@ -235,7 +205,7 @@ export default function App() {
           theme={theme}
           onToggleTheme={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
           onOpenProject={setSelectedProject}
-          onOpenAdmin={() => setAdminOpen(true)}
+          onOpenAdmin={() => openAdmin('projects')}
           isAdmin={isAdmin}
           onSelectStack={setActiveStack}
           onCopyEmail={handleCopyEmail}

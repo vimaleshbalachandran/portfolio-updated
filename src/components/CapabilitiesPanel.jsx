@@ -1,5 +1,5 @@
-import React from 'react';
-import { FiArrowUpRight, FiClock, FiDatabase, FiExternalLink, FiLayers, FiPlus } from 'react-icons/fi';
+import React, { useMemo } from 'react';
+import { FiArrowUpRight, FiExternalLink, FiPlus } from 'react-icons/fi';
 
 export default function CapabilitiesPanel({
   profile,
@@ -9,7 +9,6 @@ export default function CapabilitiesPanel({
   onRequestService,
   onOpenAdminDs,
 }) {
-  const skills = profile.skills || [];
   const services = profile.services || [];
   const ds = profile.dsWorkspace || {
     visible: true,
@@ -19,83 +18,91 @@ export default function CapabilitiesPanel({
     entries: [],
   };
 
+  const groupedSkills = useMemo(() => {
+    const groups = new Map();
+    for (const skill of profile.skills || []) {
+      const cat = skill.category || 'Core';
+      if (!groups.has(cat)) groups.set(cat, []);
+      groups.get(cat).push(skill);
+    }
+    return Array.from(groups.entries());
+  }, [profile.skills]);
+
   const visibleDsEntries = (ds.entries || []).filter((entry) => isAdmin || entry.status !== 'draft');
   const showDsColumn = lens !== 'freelance' && ds.visible !== false;
 
   return (
-    <section id="capabilities" className="cc-panel">
-      <div className="cc-section-head">
+    <section id="capabilities" className="ed-section">
+      <div className="ed-section-head">
         <div>
-          <h2 className="cc-section-title">
+          <h2 className="ed-section-title">
             {lens === 'freelance'
-              ? 'Freelance Service Modules & Tech Matrix'
+              ? 'Services & Engineering Stack'
               : showDsColumn
-                ? `Technical Stack & ${ds.title || 'Data Science'}`
-                : 'Technical Stack Matrix'}
+                ? `Capabilities & ${ds.title || 'Data Science'}`
+                : 'Technical Capabilities'}
           </h2>
-          <p className="cc-section-sub">
+          <p className="ed-section-sub">
             {lens === 'freelance'
-              ? 'Scoped full-stack & backend deliverables with predictable turnaround.'
-              : 'Core full-stack engineering skills paired with live Data Science updates.'}
+              ? 'Scoped web applications, backend APIs, and dashboards with clear deliverables.'
+              : 'Click any technology below to filter related projects above.'}
           </p>
         </div>
-        <span className="cc-badge">{lens === 'freelance' ? 'Client Delivery' : 'Capabilities'}</span>
       </div>
 
-      <div className={lens === 'freelance' || showDsColumn ? 'cc-two-col' : ''}>
+      <div className={lens === 'freelance' || showDsColumn ? 'ed-two-col' : ''}>
         <div>
-          <div className="cc-panel-title">
-            <span>Stack Proficiency (Click to filter projects)</span>
-            <FiLayers size={13} />
+          <div className="ed-subhead">
+            <span>Technical Stack</span>
           </div>
-          <div className="cc-skill-group">
-            {skills.map((skill) => (
-              <button
-                key={skill.name}
-                type="button"
-                onClick={() => {
-                  onSelectStack(skill.name.split(' ')[0]);
-                  document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
-                }}
-                className="cc-skill-row"
-                style={{ textAlign: 'left', cursor: 'pointer' }}
-              >
-                <div className="cc-skill-row-head">
-                  <span>
-                    {skill.name}{' '}
-                    <span className="mono" style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>
-                      · {skill.category}
-                    </span>
-                  </span>
-                  <span className="mono" style={{ fontSize: '0.74rem', color: 'var(--accent)' }}>
-                    {skill.focus} · {skill.level}%
-                  </span>
+          <div className="ed-stack-groups">
+            {groupedSkills.map(([category, items]) => (
+              <div key={category} className="ed-stack-group">
+                <div className="ed-stack-group-title">{category}</div>
+                <div className="cc-chip-row">
+                  {items.map((skill) => (
+                    <button
+                      key={skill.name}
+                      type="button"
+                      className="cc-chip"
+                      onClick={() => {
+                        const filterKey = skill.name.includes('/')
+                          ? skill.name.split('/').pop().trim()
+                          : skill.name;
+                        onSelectStack(filterKey);
+                        document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
+                      }}
+                    >
+                      <span>{skill.name}</span>
+                    </button>
+                  ))}
                 </div>
-                <div className="cc-bar-track">
-                  <div className="cc-bar-fill" style={{ width: `${Math.min(100, Math.max(10, skill.level))}%` }} />
-                </div>
-              </button>
+              </div>
             ))}
           </div>
         </div>
 
         {lens === 'freelance' && (
           <div>
-            <div className="cc-panel-title">
-              <span>Freelance Service Modules</span>
-              <FiClock size={13} />
+            <div className="ed-subhead">
+              <span>Service Offerings</span>
             </div>
-            <div className="cc-services-list">
+            <div className="ed-service-list">
               {services.map((srv) => (
-                <div key={srv.id || srv.title} className="cc-service-item">
+                <div key={srv.id || srv.title} className="ed-card-plain">
                   <div className="cc-card-meta">
                     <strong style={{ fontSize: '0.96rem' }}>{srv.title}</strong>
-                    <span className="cc-badge featured">{srv.turnaround}</span>
+                    <span className="mono" style={{ fontSize: '0.75rem', color: 'var(--accent)' }}>
+                      {srv.turnaround}
+                    </span>
                   </div>
-                  <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', marginTop: 6 }}>
+                  <p style={{ fontSize: '0.86rem', color: 'var(--text-secondary)', marginTop: 6 }}>
                     {srv.description}
                   </p>
-                  <div className="cc-chip-row" style={{ marginTop: 10, justifyContent: 'space-between', alignItems: 'center' }}>
+                  <div
+                    className="cc-chip-row"
+                    style={{ marginTop: 12, justifyContent: 'space-between', alignItems: 'center' }}
+                  >
                     <div className="cc-chip-row">
                       {(srv.stack || []).map((item) => (
                         <span key={item} className="cc-badge">
@@ -105,12 +112,12 @@ export default function CapabilitiesPanel({
                     </div>
                     <button
                       type="button"
-                      className="cc-btn"
-                      style={{ padding: '5px 10px', fontSize: '0.78rem' }}
+                      className="ed-text-link accent"
+                      style={{ background: 'none', border: 'none', cursor: 'pointer', padding: 0 }}
                       onClick={() => onRequestService(srv.title)}
                     >
                       <span>Request Scope</span>
-                      <FiArrowUpRight size={13} />
+                      <FiArrowUpRight size={14} />
                     </button>
                   </div>
                 </div>
@@ -121,7 +128,7 @@ export default function CapabilitiesPanel({
 
         {showDsColumn && (
           <div>
-            <div className="cc-panel-title">
+            <div className="ed-subhead">
               <span>{ds.title || 'Data Science Lab'}</span>
               <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
                 {ds.statusBadge && <span className="cc-badge featured">{ds.statusBadge}</span>}
@@ -132,31 +139,26 @@ export default function CapabilitiesPanel({
                     style={{ padding: '3px 9px', fontSize: '0.72rem' }}
                     onClick={onOpenAdminDs}
                   >
-                    <FiPlus size={12} /> Manage DS
+                    <FiPlus size={12} /> Manage
                   </button>
                 )}
               </div>
             </div>
 
             {ds.headline && (
-              <p style={{ fontSize: '0.86rem', color: 'var(--text-secondary)', marginBottom: 12 }}>{ds.headline}</p>
+              <p style={{ fontSize: '0.88rem', color: 'var(--text-secondary)', marginBottom: 12 }}>{ds.headline}</p>
             )}
 
             {visibleDsEntries.length === 0 ? (
-              <div className="cc-roadmap-item">
-                <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontWeight: 700, fontSize: '0.94rem' }}>
-                  <FiDatabase size={15} style={{ color: 'var(--accent)' }} />
-                  <span>Ready for Upcoming Data Science Work</span>
-                </div>
-                <p style={{ fontSize: '0.84rem', color: 'var(--text-secondary)', marginTop: 6 }}>
-                  Exploratory SQL queries, Python notebooks, datasets, and ML experiments will appear here as they are
-                  published.
+              <div className="ed-card-plain">
+                <p style={{ fontSize: '0.86rem', color: 'var(--text-secondary)' }}>
+                  Exploratory SQL analyses, Python notebooks, and ML experiments will be published here.
                 </p>
               </div>
             ) : (
-              <div className="cc-roadmap-list">
+              <div className="ed-ds-list">
                 {visibleDsEntries.map((entry) => (
-                  <article key={entry.id} className="cc-roadmap-item">
+                  <article key={entry.id} className="ed-card-plain">
                     <div className="cc-card-meta">
                       <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
                         <span className="cc-badge featured">{entry.tag}</span>
@@ -168,9 +170,12 @@ export default function CapabilitiesPanel({
                         </span>
                       )}
                     </div>
-                    <div style={{ fontWeight: 700, fontSize: '0.96rem', marginTop: 8 }}>{entry.title}</div>
-                    <p style={{ fontSize: '0.84rem', color: 'var(--text-secondary)', marginTop: 4 }}>{entry.summary}</p>
-                    <div className="cc-chip-row" style={{ marginTop: 10, justifyContent: 'space-between', alignItems: 'center' }}>
+                    <div style={{ fontWeight: 600, fontSize: '0.96rem', marginTop: 8 }}>{entry.title}</div>
+                    <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', marginTop: 4 }}>{entry.summary}</p>
+                    <div
+                      className="cc-chip-row"
+                      style={{ marginTop: 10, justifyContent: 'space-between', alignItems: 'center' }}
+                    >
                       <div className="cc-chip-row">
                         {(entry.tools || []).map((tool) => (
                           <span key={tool} className="cc-badge">
@@ -183,8 +188,8 @@ export default function CapabilitiesPanel({
                           href={entry.link}
                           target="_blank"
                           rel="noreferrer"
-                          className="mono"
-                          style={{ fontSize: '0.76rem', color: 'var(--accent)', display: 'inline-flex', alignItems: 'center', gap: 4 }}
+                          className="ed-text-link accent mono"
+                          style={{ fontSize: '0.76rem' }}
                         >
                           Open <FiExternalLink size={12} />
                         </a>
